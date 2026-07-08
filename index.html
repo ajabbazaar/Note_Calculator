@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Note Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0b0f14;
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:#141a22;
+    border:1px solid #263041;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 40px rgba(0,0,0,.4);
+}
+
+h1{
+    text-align:center;
+    color:#00d4ff;
+    margin-bottom:25px;
+}
+
+.note-row{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:15px;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.note-label{
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #2d3b52;
+    background:#0b0f14;
+    color:#fff;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#00d4ff;
+}
+
+.custom-box{
+    margin-top:20px;
+    padding-top:20px;
+    border-top:1px solid #2d3b52;
+}
+
+.results{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.card{
+    background:#0b0f14;
+    border:1px solid #2d3b52;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+}
+
+.card h3{
+    color:#00d4ff;
+    margin-bottom:10px;
+}
+
+.value{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#8d99ae;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+
+    .note-row{
+        grid-template-columns:1fr;
+    }
+
+    .results{
+        grid-template-columns:1fr;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>💰 Cash Note Calculator</h1>
+
+    <div class="note-row">
+        <div class="note-label">₹10 Notes</div>
+        <input type="number" min="0" value="0" class="count" data-value="10">
+    </div>
+
+    <div class="note-row">
+        <div class="note-label">₹20 Notes</div>
+        <input type="number" min="0" value="0" class="count" data-value="20">
+    </div>
+
+    <div class="note-row">
+        <div class="note-label">₹50 Notes</div>
+        <input type="number" min="0" value="0" class="count" data-value="50">
+    </div>
+
+    <div class="note-row">
+        <div class="note-label">₹100 Notes</div>
+        <input type="number" min="0" value="0" class="count" data-value="100">
+    </div>
+
+    <div class="note-row">
+        <div class="note-label">₹200 Notes</div>
+        <input type="number" min="0" value="0" class="count" data-value="200">
+    </div>
+
+    <div class="note-row">
+        <div class="note-label">₹500 Notes</div>
+        <input type="number" min="0" value="0" class="count" data-value="500">
+    </div>
+
+    <div class="custom-box">
+
+        <h3 style="color:#00d4ff;margin-bottom:15px;">
+            Additional Amount
+        </h3>
+
+        <div class="note-row">
+            <div class="note-label">Custom Amount</div>
+            <input type="number" id="customAmount" placeholder="Enter amount (e.g. 375)">
+        </div>
+
+    </div>
+
+    <div class="results">
+
+        <div class="card">
+            <h3>Total Amount</h3>
+            <div class="value" id="totalAmount">₹0</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Notes</h3>
+            <div class="value" id="totalNotes">0</div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Professional Cash Note Calculator
+    </div>
+
+</div>
+
+<script>
+
+const inputs = document.querySelectorAll('.count');
+const customAmount = document.getElementById('customAmount');
+
+function calculate(){
+
+    let total = 0;
+    let notes = 0;
+
+    inputs.forEach(input => {
+
+        const count = parseInt(input.value) || 0;
+        const value = parseInt(input.dataset.value);
+
+        total += count * value;
+        notes += count;
+
+    });
+
+    total += parseInt(customAmount.value) || 0;
+
+    document.getElementById('totalAmount').innerText =
+        '₹' + total.toLocaleString('en-IN');
+
+    document.getElementById('totalNotes').innerText =
+        notes.toLocaleString('en-IN');
+
+}
+
+document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', calculate);
+});
+
+calculate();
+
+</script>
+
+</body>
+</html>
